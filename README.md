@@ -20,7 +20,9 @@ Projet réalisé dans le cadre d'un TP sur Git et GitHub en école d'ingénieur.
 - Git et GitHub
 
 ## Lancer le programme
-    py main.py
+Installer Python 3, ouvrir un terminal dans le dossier du projet, puis taper :
+
+    py src/main.py
 
 ## Auteur
 Solène De Decker
