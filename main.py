@@ -5,6 +5,7 @@ def afficher_menu():
     print("\n=== Gestionnaire de tâches ===")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
+    print("3. Terminer une tâche")
     print("0. Quitter")
 
 
@@ -22,6 +23,16 @@ def afficher_taches():
         print(numero, etat, tache["titre"])
 
 
+def terminer_tache():
+    afficher_taches()
+    saisie = input("Numéro de la tâche terminée : ")
+    if saisie.isdecimal() and 1 <= int(saisie) <= len(taches):
+        taches[int(saisie) - 1]["terminee"] = True
+        print("Tâche terminée !")
+    else:
+        print("Numéro invalide.")
+
+
 def main():
     while True:
         afficher_menu()
@@ -30,6 +41,8 @@ def main():
             ajouter_tache()
         elif choix == "2":
             afficher_taches()
+        elif choix == "3":
+            terminer_tache()
         elif choix == "0":
             print("Au revoir !")
             break
