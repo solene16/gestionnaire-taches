@@ -1,4 +1,19 @@
+import json
+import os
+
+FICHIER = "taches.json"
 taches = []
+
+
+def charger_taches():
+    if os.path.exists(FICHIER):
+        with open(FICHIER, "r", encoding="utf-8") as f:
+            taches.extend(json.load(f))
+
+
+def sauvegarder_taches():
+    with open(FICHIER, "w", encoding="utf-8") as f:
+        json.dump(taches, f, ensure_ascii=False)
 
 
 def afficher_menu():
@@ -12,6 +27,7 @@ def afficher_menu():
 def ajouter_tache():
     titre = input("Nom de la tâche : ")
     taches.append({"titre": titre, "terminee": False})
+    sauvegarder_taches()
     print("Tâche ajoutée !")
 
 
@@ -28,12 +44,14 @@ def terminer_tache():
     saisie = input("Numéro de la tâche terminée : ")
     if saisie.isdecimal() and 1 <= int(saisie) <= len(taches):
         taches[int(saisie) - 1]["terminee"] = True
+        sauvegarder_taches()
         print("Tâche terminée !")
     else:
         print("Numéro invalide.")
 
 
 def main():
+    charger_taches()
     while True:
         afficher_menu()
         choix = input("Votre choix : ")
